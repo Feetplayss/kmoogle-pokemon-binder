@@ -1,3 +1,4 @@
+/* Hide decorative panels on narrow screens */
 @media (max-width: 900px) {
     .side-art {
         display: none;

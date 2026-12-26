@@ -1,7 +1,9 @@
+/* Showcase theme */
 body.rare-theme {
     background: radial-gradient(circle at top, #271b08 0%, #120b1f 55%, var(--bg) 100%);
 }
 
+/* Set-dependent background layers */
 #setAmbient {
     position: fixed;
     inset: 0;
@@ -26,6 +28,7 @@ body.rare-theme {
     transition: background-image 0.4s ease, filter 0.6s ease;
 }
 
+/* Decorative side panels */
 .side-art {
     position: fixed;
     top: 116px;

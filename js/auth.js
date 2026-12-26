@@ -10,7 +10,12 @@ function renderAuth() {
 }
 
 async function loginTwitch() {
-    await db.auth.signInWithOAuth({ provider: 'twitch', options: { redirectTo: window.location.origin + window.location.pathname } });
+    await db.auth.signInWithOAuth({
+        provider: 'twitch',
+        options: {
+            redirectTo: window.location.origin + window.location.pathname
+        }
+    });
 }
 
 async function logout() {

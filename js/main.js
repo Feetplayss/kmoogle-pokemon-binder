@@ -6,10 +6,8 @@ async function init() {
     const { data: binders } = await db.from('binders').select('*').order('twitch_username');
     allBinders = (binders || []).filter(isValidTrainer);
     const select = document.getElementById('userSelect');
-    const renderDropdown = (list) => {
-        select.innerHTML = list.map(b => `<option value="${b.twitch_user_id}">${b.twitch_username} (${(b.cards || []).reduce((s, c) => s + c.Count, 0)} cards)</option>`).join('');
-    };
-    renderDropdown(allBinders);
+    renderDropdown(select, allBinders);
+    // A binder link takes precedence over the signed-in trainer.
     const urlUser = new URLSearchParams(window.location.search).get('user');
     const myTwitchId = currentUser?.user_metadata?.provider_id;
     if (urlUser) {
@@ -20,31 +18,36 @@ async function init() {
     else if (myTwitchId && allBinders.some(b => b.twitch_user_id === myTwitchId)) {
         select.value = myTwitchId;
     }
+    // Register controls after the initial trainer list is ready.
     select.addEventListener('change', () => loadSelectedBinder());
     document.getElementById('trainerFilter').addEventListener('input', function () {
         const q = this.value.trim().toLowerCase();
         const filtered = allBinders.filter(b => b.twitch_username.toLowerCase().includes(q));
-        renderDropdown(filtered);
+        renderDropdown(select, filtered);
         if (filtered.length > 0) {
             select.value = filtered.at(0).twitch_user_id;
             loadSelectedBinder();
         }
     });
-    document.getElementById('setFilter').addEventListener('change', () => {
+    const resetBinderPage = () => {
         currentPage = 0;
         buildPages();
-    });
-    document.getElementById('rarityFilter').addEventListener('change', () => {
-        currentPage = 0;
-        buildPages();
-    });
-    document.getElementById('searchInput').addEventListener('input', () => {
-        currentPage = 0;
-        buildPages();
-    });
+    };
+    document.getElementById('setFilter').addEventListener('change', resetBinderPage);
+    document.getElementById('rarityFilter').addEventListener('change', resetBinderPage);
+    document.getElementById('searchInput').addEventListener('input', resetBinderPage);
     loadSelectedBinder();
     loadTrades();
 }
+
+function renderDropdown(select, binders) {
+    select.innerHTML = binders.map(binder =>
+        `<option value="${binder.twitch_user_id}">${binder.twitch_username} (${countCards(binder.cards || [])} cards)</option>`
+    ).join('');
+}
+
+
+// Start only after the Supabase client library has loaded.
 const sbScript = document.createElement('script');
 sbScript.src = "https://" + "cdn.jsdelivr.net" + "/npm/@supabase/supabase-js@2";
 sbScript.onload = () => init();

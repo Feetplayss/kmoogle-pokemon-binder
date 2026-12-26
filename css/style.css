@@ -1,3 +1,4 @@
+/* Header and form controls */
 header {
     background: rgba(15,15,22,0.95);
     border-bottom: 2px solid var(--red);
@@ -91,6 +92,7 @@ button:disabled {
     padding: 8px 14px;
 }
 
+/* Side navigation */
 .drawer-bg {
     position: fixed;
     inset: 0;
@@ -133,6 +135,7 @@ button:disabled {
     background: #261620;
 }
 
+/* Main content and tabs */
 .container {
     max-width: 1200px;
     margin: 24px auto;
@@ -176,6 +179,7 @@ button:disabled {
     border-color: var(--red);
 }
 
+/* Collection grid and card components */
 #binderView {
     display: flex;
     flex-direction: column;
@@ -237,6 +241,7 @@ button:disabled {
     margin-bottom: 10px;
 }
 
+/* Page navigation */
 .pagination {
     display: flex;
     justify-content: center;
@@ -261,6 +266,7 @@ button:disabled {
     box-shadow: 0 0 20px rgba(255,255,255,0.45);
 }
 
+/* Trade and information panels */
 .trade-box, .panel-box {
     background: var(--panel);
     border: 1px solid #2d2d3d;
@@ -274,6 +280,7 @@ button:disabled {
     gap: 12px;
 }
 
+/* Overlay dialogs */
 .modal-bg {
     position: fixed;
     inset: 0;

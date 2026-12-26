@@ -27,7 +27,9 @@ function openSection(name) {
 }
 
 function applySetMoodColor(logoUrl) {
-    const ambient = document.getElementById('setAmbient'), box = document.querySelector('.container'), stamp = document.getElementById('setCornerStamp');
+    const ambient = document.getElementById('setAmbient');
+    const box = document.querySelector('.container');
+    const stamp = document.getElementById('setCornerStamp');
     if (!logoUrl) {
         ambient.style.background = 'none';
         if (box) {
@@ -42,6 +44,7 @@ function applySetMoodColor(logoUrl) {
     img.crossOrigin = 'Anonymous';
     img.onload = () => {
         try {
+            // Sample a small canvas, ignoring transparent and near-black pixels.
             const c = document.createElement('canvas');
             c.width = 24;
             c.height = 24;
